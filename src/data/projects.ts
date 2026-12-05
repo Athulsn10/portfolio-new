@@ -13,6 +13,8 @@ export interface Project {
   gallery?: { src: string; alt: string; width: number; height: number }[];
   /** "Problem I hit, what I built" steps for the case-study page. */
   story?: { title: string; problem: string; solution: string }[];
+  /** In Google Play closed testing: show the tester sign-up on the case-study page. */
+  closedTesting?: boolean;
 }
 
 export const projects: Project[] = [
@@ -22,11 +24,12 @@ export const projects: Project[] = [
     description:
       "Minimal Android home screen widgets for day progress, steps, battery, data and focus, plus a People widget that sends hugs and pokes between phones.",
     outcome:
-      "Released to Google Play and GitHub Releases from a single workflow run, with every push built and checked in CI.",
+      "In closed testing on Google Play, with releases to Play and GitHub shipped from a single workflow run and every push built in CI.",
     liveUrl: "https://athulsn10.github.io/glance-kit/",
     screenshot: "/projectImage/glance-kit.webp",
     techStack: ["Kotlin", "Android", "Firebase", "GitHub Actions", "Google Play"],
     featured: true,
+    closedTesting: true,
     details: [
       "Glance Kit is a set of small Android home screen widgets that show useful numbers at a glance: how much of the day has passed, step count, battery health, mobile data, a focus timer and air pressure. It also ships a live compass, spirit level and barometer. The core widgets read everything from the phone itself, with no account or sign-in.",
       "The feature I am proudest of is People. You pair with a partner, a friend or your family (up to five people) using a one-time code, and a widget shows everyone as animated avatars along with how far apart you are. One tap sends a hug, kiss, poke or high five, and each one buzzes the other phone in its own vibration pattern while a short animation plays on both screens.",

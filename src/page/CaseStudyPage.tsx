@@ -2,6 +2,7 @@ import { site } from "../data";
 import type { Project } from "../data";
 import Footer from "../components/sections/Footer";
 import ButtonLink from "../components/ui/ButtonLink";
+import JoinTestingForm from "../components/ui/JoinTestingForm";
 import SectionHeader from "../components/ui/SectionHeader";
 import TagList from "../components/ui/TagList";
 
@@ -47,13 +48,23 @@ export default function CaseStudyPage({ project }: { project: Project }) {
               ))}
               {project.outcome ? <p>{project.outcome}</p> : null}
               <div className="hero-cta">
-                <ButtonLink href={project.liveUrl} variant="flame" external>
+                {project.closedTesting ? (
+                  <ButtonLink href="#join-testing" variant="flame">
+                    Join the closed test
+                  </ButtonLink>
+                ) : null}
+                <ButtonLink
+                  href={project.liveUrl}
+                  variant={project.closedTesting ? "default" : "flame"}
+                  external
+                >
                   View live project
                 </ButtonLink>
                 <ButtonLink href="/#contact">Work with me</ButtonLink>
               </div>
             </div>
           </div>
+          {project.closedTesting ? <JoinTestingForm projectName={project.name} /> : null}
         </section>
 
         {project.gallery ? (
