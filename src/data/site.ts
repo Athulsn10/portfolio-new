@@ -70,7 +70,7 @@ export const site: SiteContent = {
   location: "Kochi, India",
   availability: "Open to opportunities",
   portrait: {
-    src: "/images/athul.webp",
+    src: "/images/athul.webp?v=2",
     alt: "Portrait of Athul S Nair",
     captionYear: "2026",
   },
@@ -145,7 +145,7 @@ export const site: SiteContent = {
     title: "Athul S Nair, Software Engineer in Kochi | Next.js, React & AI",
     description:
       "Kochi-based software engineer building production web platforms with Next.js, React and TypeScript, and integrating AI into real development workflows.",
-    url: "https://portfolio-athul.vercel.app/",
+    url: "https://www.athulnair.dev/",
   },
   footer: {
     copyright: "© 2026 Athul S Nair",
