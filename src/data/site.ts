@@ -145,7 +145,7 @@ export const site: SiteContent = {
     title: "Athul S Nair, Software Engineer in Kochi | Next.js, React & AI",
     description:
       "Kochi-based software engineer building production web platforms with Next.js, React and TypeScript, and integrating AI into real development workflows.",
-    url: "https://portfolio-athul.vercel.app/",
+    url: "https://www.athulnair.dev/",
   },
   footer: {
     copyright: "© 2026 Athul S Nair",
