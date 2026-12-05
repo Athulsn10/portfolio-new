@@ -203,11 +203,7 @@
   color: var(--flame);
 }
 
-/* Work */
-.work-list {
-  border-top: 1px solid var(--line);
-}
-
+/* Work: the section header's bottom border is the list's top divider. */
 .work-row {
   display: grid;
   grid-template-columns: 62px minmax(0, 1fr) minmax(0, 0.9fr) 40px;
@@ -419,8 +415,8 @@
   align-items: start;
 }
 
-.skill-group:first-of-type {
-  border-top: 1px solid var(--line);
+.skill-group:last-child {
+  border-bottom: 0;
 }
 
 .chips {
