@@ -591,7 +591,7 @@
   padding-top: calc(var(--header-h) + var(--s-5));
 }
 
-.case a {
+.case > .label a {
   color: inherit;
 }
 

@@ -142,9 +142,9 @@ export const site: SiteContent = {
   ],
   githubProfile: "https://github.com/Athulsn10",
   seo: {
-    title: "Athul S Nair, Software Engineer in Kochi, Kerala | React, Vue & Next.js",
+    title: "Athul S Nair | Software Engineer in Kochi, Kerala",
     description:
-      "Software engineer in Kochi, Kerala, building production web platforms with React, Vue, Next.js and TypeScript, plus Drupal, WordPress and Craft CMS sites for international clients.",
+      "Software engineer in Kochi, Kerala building web platforms with React, Vue, Next.js and TypeScript, plus Drupal, WordPress and Craft CMS sites.",
     url: "https://www.athulnair.dev/",
   },
   footer: {

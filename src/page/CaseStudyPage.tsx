@@ -24,7 +24,7 @@ export default function CaseStudyPage({ project }: { project: Project }) {
         </div>
       </header>
       <main id="main">
-        <section className="shell case">
+        <section className="shell case" id="top">
           <p className="label">
             <a href="/#work">Selected work</a> / Case study
           </p>
@@ -41,7 +41,7 @@ export default function CaseStudyPage({ project }: { project: Project }) {
           />
 
           <div className="about-grid">
-            <p className="label">About the project</p>
+            <h2 className="label">About the project</h2>
             <div className="about-body">
               {(project.details ?? []).map((paragraph) => (
                 <p key={paragraph.slice(0, 24)}>{paragraph}</p>
