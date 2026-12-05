@@ -4,13 +4,15 @@ export interface Project {
   description: string;
   liveUrl: string;
   screenshot: string;
+  /** Optional sharper sizes for the full-width case-study image. */
+  screenshotSrcSet?: string;
   techStack: string[];
   featured: boolean;
   outcome?: string;
   /** Case-study paragraphs; featured projects get their own page at /work/<id>. */
   details?: string[];
   /** Images shown on the case-study page, sized for layout stability. */
-  gallery?: { src: string; alt: string; width: number; height: number }[];
+  gallery?: { src: string; srcSet?: string; alt: string; width: number; height: number }[];
   /** "Problem I hit, what I built" steps for the case-study page. */
   story?: { title: string; problem: string; solution: string }[];
   /** In Google Play closed testing: show the tester sign-up on the case-study page. */
@@ -27,6 +29,8 @@ export const projects: Project[] = [
       "In closed testing on Google Play, with releases to Play and GitHub shipped from a single workflow run and every push built in CI.",
     liveUrl: "https://athulsn10.github.io/glance-kit/",
     screenshot: "/projectImage/glance-kit.webp",
+    screenshotSrcSet:
+      "/projectImage/glance-kit-800.webp 800w, /projectImage/glance-kit.webp 1200w, /projectImage/glance-kit-1920.webp 1920w",
     techStack: ["Kotlin", "Android", "Firebase", "GitHub Actions", "Google Play"],
     featured: true,
     closedTesting: true,
@@ -38,6 +42,8 @@ export const projects: Project[] = [
     gallery: [
       {
         src: "/projectImage/glance-kit/people-hero.webp",
+        srcSet:
+          "/projectImage/glance-kit/people-hero.webp 1200w, /projectImage/glance-kit/people-hero-2000.webp 2000w",
         alt: "Glance Kit People: two avatars connected by a heart, with the line Feel close, miles apart",
         width: 1200,
         height: 587,

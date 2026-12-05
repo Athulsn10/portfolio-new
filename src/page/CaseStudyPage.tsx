@@ -6,6 +6,9 @@ import JoinTestingForm from "../components/ui/JoinTestingForm";
 import SectionHeader from "../components/ui/SectionHeader";
 import TagList from "../components/ui/TagList";
 
+// Rendered width of a full-width image inside .shell (max 1440px, 5vw side padding).
+const FULL_WIDTH = "(min-width: 1440px) 1280px, 90vw";
+
 export default function CaseStudyPage({ project }: { project: Project }) {
   return (
     <div className="portfolio-root">
@@ -35,6 +38,8 @@ export default function CaseStudyPage({ project }: { project: Project }) {
           <img
             className="case-shot"
             src={project.screenshot}
+            srcSet={project.screenshotSrcSet}
+            sizes={FULL_WIDTH}
             alt={`Screenshot of ${project.name}`}
             width={1200}
             height={675}
@@ -73,6 +78,8 @@ export default function CaseStudyPage({ project }: { project: Project }) {
               <img
                 key={img.src}
                 src={img.src}
+                srcSet={img.srcSet}
+                sizes={img.srcSet ? FULL_WIDTH : undefined}
                 alt={img.alt}
                 width={img.width}
                 height={img.height}
