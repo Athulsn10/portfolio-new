@@ -9,6 +9,10 @@ export interface Project {
   outcome?: string;
   /** Case-study paragraphs; featured projects get their own page at /work/<id>. */
   details?: string[];
+  /** Images shown on the case-study page, sized for layout stability. */
+  gallery?: { src: string; alt: string; width: number; height: number }[];
+  /** "Problem I hit, what I built" steps for the case-study page. */
+  story?: { title: string; problem: string; solution: string }[];
 }
 
 export const projects: Project[] = [
@@ -16,17 +20,80 @@ export const projects: Project[] = [
     id: "glance-kit",
     name: "Glance Kit",
     description:
-      "Minimal Android home screen widgets for day progress, steps, battery, data, focus and live sky, plus a compass, spirit level and barometer.",
+      "Minimal Android home screen widgets for day progress, steps, battery, data and focus, plus a People widget that sends hugs and pokes between phones.",
     outcome:
-      "Reads everything on-device: no accounts, no sign-in, no internet access.",
+      "Released to Google Play and GitHub Releases from a single workflow run, with every push built and checked in CI.",
     liveUrl: "https://athulsn10.github.io/glance-kit/",
     screenshot: "/projectImage/glance-kit.webp",
-    techStack: ["Kotlin", "Android", "WorkManager", "Coroutines"],
+    techStack: ["Kotlin", "Android", "Firebase", "GitHub Actions", "Google Play"],
     featured: true,
     details: [
-      "Glance Kit is a set of small Android home screen widgets that show useful numbers at a glance: how much of the day has passed, step count, battery, mobile data, focus time and a live view of the sky. It also ships a compass, a spirit level and a barometer.",
-      "The app is written in Kotlin. Widgets refresh on a schedule with WorkManager, and Coroutines keep sensor and system reads off the main thread so the home screen stays smooth.",
-      "Privacy was a hard rule from the start. Every reading comes from the phone itself, so there are no accounts, no sign-in and no network permission at all.",
+      "Glance Kit is a set of small Android home screen widgets that show useful numbers at a glance: how much of the day has passed, step count, battery health, mobile data, a focus timer and air pressure. It also ships a live compass, spirit level and barometer. The core widgets read everything from the phone itself, with no account or sign-in.",
+      "The feature I am proudest of is People. You pair with a partner, a friend or your family (up to five people) using a one-time code, and a widget shows everyone as animated avatars along with how far apart you are. One tap sends a hug, kiss, poke or high five, and each one buzzes the other phone in its own vibration pattern while a short animation plays on both screens.",
+      "People runs on Firebase: anonymous sign-in, Firestore for groups, Cloud Functions for pairing codes and actions, and Cloud Messaging to deliver the moment, even when the app is closed. Location sharing is opt-in and rounded, and you choose how often it updates.",
+    ],
+    gallery: [
+      {
+        src: "/projectImage/glance-kit/people-hero.webp",
+        alt: "Glance Kit People: two avatars connected by a heart, with the line Feel close, miles apart",
+        width: 1200,
+        height: 587,
+      },
+      {
+        src: "/projectImage/glance-kit/people-widget.webp",
+        alt: "People widget showing two avatars 82 km apart with a Hug button, plus Besties and Family group widgets",
+        width: 720,
+        height: 1280,
+      },
+      {
+        src: "/projectImage/glance-kit/people-hug.webp",
+        alt: "Hug, Kiss, Miss you, High five, Poke and Hang out actions, with a phone showing You sent a hug",
+        width: 720,
+        height: 1280,
+      },
+      {
+        src: "/projectImage/glance-kit/people-avatars.webp",
+        alt: "Grid of twelve customisable avatars with 10 outfits, 12 extras and 12 moods",
+        width: 720,
+        height: 1280,
+      },
+    ],
+    story: [
+      {
+        title: "Every push gets built",
+        problem:
+          "Early on, the only proof the app compiled was that it built on my laptop. A broken commit could sit on main for days before I noticed.",
+        solution:
+          "A Build workflow on GitHub Actions compiles a debug APK on every push and pull request, attaches it to the run for anyone to install, and pulls the Kotlin error lines straight onto the run summary so a failure explains itself.",
+      },
+      {
+        title: "Installable APKs without the Play Store",
+        problem:
+          "Friends testing the widgets had to wait for me to build and send them a file by hand.",
+        solution:
+          "The Release workflow builds a signed APK and AAB, tags the commit, and publishes a GitHub release with the APK attached and the notes pulled from the changelog. The README links to the latest release, so anyone can install the newest version in two taps.",
+      },
+      {
+        title: "Play Store releases in one click",
+        problem:
+          "Uploading to Google Play by hand meant juggling the signing key, remembering to raise the version code, and pasting release notes into the console, and any slip got the upload rejected.",
+        solution:
+          "The version lives in one file and the Play version code is worked out from it, so it always goes up. The upload key is stored as an encrypted secret, decoded only for the build and deleted straight after. The same Release run then uploads the AAB to the track I pick (internal, closed, open or production) with the What's new text, and it refuses to ship a version that was already released.",
+      },
+      {
+        title: "Widgets that survive real launchers",
+        problem:
+          "The first People widget failed to load on real phones because it used a view type that home screen widgets do not allow. It worked in the app, so nothing caught it.",
+        solution:
+          "A Widget test workflow boots Android emulators on API 35 and 36 and draws every widget through a real widget host at several sizes, covering every avatar and scene, so a widget that would not render fails the run instead of a user's home screen.",
+      },
+      {
+        title: "A backend I can deploy and debug from GitHub",
+        problem:
+          "Hugs stopped arriving after a backend change: Firebase rejected the push message because of a field it did not accept, and I only found out from silence.",
+        solution:
+          "The People backend now deploys from a workflow that first asks Firebase to validate the push message in a dry run, so a bad message never ships. A separate Backend logs workflow collects error reports from phones and Cloud Functions onto one run summary.",
+      },
     ],
   },
   {

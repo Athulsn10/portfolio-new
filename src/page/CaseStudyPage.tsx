@@ -2,6 +2,7 @@ import { site } from "../data";
 import type { Project } from "../data";
 import Footer from "../components/sections/Footer";
 import ButtonLink from "../components/ui/ButtonLink";
+import SectionHeader from "../components/ui/SectionHeader";
 import TagList from "../components/ui/TagList";
 
 export default function CaseStudyPage({ project }: { project: Project }) {
@@ -54,6 +55,39 @@ export default function CaseStudyPage({ project }: { project: Project }) {
             </div>
           </div>
         </section>
+
+        {project.gallery ? (
+          <section className="shell case-gallery" aria-label={`${project.name} screenshots`}>
+            {project.gallery.map((img) => (
+              <img
+                key={img.src}
+                src={img.src}
+                alt={img.alt}
+                width={img.width}
+                height={img.height}
+                loading="lazy"
+                decoding="async"
+              />
+            ))}
+          </section>
+        ) : null}
+
+        {project.story ? (
+          <section className="shell">
+            <SectionHeader title="How it ships" index="Problems and fixes" />
+            <ol className="case-story">
+              {project.story.map((step) => (
+                <li key={step.title}>
+                  <h3>{step.title}</h3>
+                  <p className="label">The problem</p>
+                  <p>{step.problem}</p>
+                  <p className="label label--flame">What I built</p>
+                  <p>{step.solution}</p>
+                </li>
+              ))}
+            </ol>
+          </section>
+        ) : null}
       </main>
       <Footer />
     </div>
