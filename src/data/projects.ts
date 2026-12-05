@@ -50,18 +50,24 @@ export const projects: Project[] = [
       },
       {
         src: "/projectImage/glance-kit/people-widget.webp",
+        srcSet:
+          "/projectImage/glance-kit/people-widget.webp 720w, /projectImage/glance-kit/people-widget-1125.webp 1125w",
         alt: "People widget showing two avatars 82 km apart with a Hug button, plus Besties and Family group widgets",
         width: 720,
         height: 1280,
       },
       {
         src: "/projectImage/glance-kit/people-hug.webp",
+        srcSet:
+          "/projectImage/glance-kit/people-hug.webp 720w, /projectImage/glance-kit/people-hug-1125.webp 1125w",
         alt: "Hug, Kiss, Miss you, High five, Poke and Hang out actions, with a phone showing You sent a hug",
         width: 720,
         height: 1280,
       },
       {
         src: "/projectImage/glance-kit/people-avatars.webp",
+        srcSet:
+          "/projectImage/glance-kit/people-avatars.webp 720w, /projectImage/glance-kit/people-avatars-1125.webp 1125w",
         alt: "Grid of twelve customisable avatars with 10 outfits, 12 extras and 12 moods",
         width: 720,
         height: 1280,

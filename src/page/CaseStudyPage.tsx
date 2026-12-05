@@ -8,6 +8,8 @@ import TagList from "../components/ui/TagList";
 
 // Rendered width of a full-width image inside .shell (max 1440px, 5vw side padding).
 const FULL_WIDTH = "(min-width: 1440px) 1280px, 90vw";
+// Gallery tiles after the banner: 3 columns, 2 below 820px (see .case-gallery).
+const GRID_THIRD = "(min-width: 1440px) 411px, (max-width: 820px) 44vw, 29vw";
 
 export default function CaseStudyPage({ project }: { project: Project }) {
   return (
@@ -74,12 +76,12 @@ export default function CaseStudyPage({ project }: { project: Project }) {
 
         {project.gallery ? (
           <section className="shell case-gallery" aria-label={`${project.name} screenshots`}>
-            {project.gallery.map((img) => (
+            {project.gallery.map((img, i) => (
               <img
                 key={img.src}
                 src={img.src}
                 srcSet={img.srcSet}
-                sizes={img.srcSet ? FULL_WIDTH : undefined}
+                sizes={img.srcSet ? (i === 0 ? FULL_WIDTH : GRID_THIRD) : undefined}
                 alt={img.alt}
                 width={img.width}
                 height={img.height}
