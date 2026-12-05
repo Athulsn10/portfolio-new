@@ -143,7 +143,7 @@ export const projects: Project[] = [
     techStack: ["TypeScript", "Node.js", "MCP", "Gemini API", "DDEV", "GitHub Actions"],
     featured: true,
     details: [
-      "Most of my client work is on CMS platforms, and a lot of the day used to go on the same chores: getting a project running locally, decoding setup errors, and looking things up for AI assistants that could not look them up themselves. I built these two tools to take those chores off my plate, and I still use them in my day-to-day work.",
+      "At White Rabbit Group I work across many client projects, and a lot of the day used to go on the same chores: getting a project running locally, decoding setup errors, and looking things up for AI assistants that could not look them up themselves. I built these two tools in TypeScript and Node.js to take those chores off my plate, and I still use them in my day-to-day work.",
       "athul-cli is a command-line tool for WordPress projects. Run athul init inside a project folder and it checks your machine, starts Docker if it is not running, configures and starts DDEV, downloads WordPress core if needed, imports the database and opens the site. When a step fails, it asks Gemini to explain the error in plain English and suggest a fix, right in the terminal.",
       "a1hul-mcp is a Model Context Protocol server. I built it in mid-2025, when the AI coding agents I worked with could not search or read the web reliably. It gives any MCP-compatible agent an extract_content tool: pass a URL and get back the page title and its main text, with scripts, styles, navigation and footers stripped out.",
     ],
