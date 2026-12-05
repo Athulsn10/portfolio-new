@@ -1,0 +1,371 @@
+/* Buddy cursor (see components/ui/BuddyCursor.tsx). */
+.buddy {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  /* The system cursor is only hidden once Buddy has actually seen a mouse move. */
+  html.has-buddy,
+  html.has-buddy * {
+    cursor: none !important;
+  }
+
+  /* Text fields keep the native caret: precise placement beats style. */
+  html.has-buddy input,
+  html.has-buddy textarea,
+  html.has-buddy select,
+  html.has-buddy [contenteditable] {
+    cursor: auto !important;
+  }
+
+  .buddy {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    pointer-events: none;
+  }
+}
+
+.buddy-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  will-change: transform;
+  transition: opacity 0.25s;
+}
+
+.buddy.is-hidden .buddy-ring,
+.buddy[data-mood="hidden"] .buddy-ring {
+  opacity: 0;
+}
+
+.buddy-body,
+.buddy-shape,
+.buddy-eyes {
+  position: absolute;
+  inset: 0;
+}
+
+.buddy-shape {
+  border-radius: 50%;
+  border: 1.5px solid var(--bone-60);
+  background: var(--ink-700);
+  transition:
+    background 0.3s var(--ease-out),
+    border-color 0.3s var(--ease-out),
+    transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.buddy-eyes {
+  transition: transform 0.18s var(--ease-out);
+}
+
+.buddy-eye {
+  position: absolute;
+  top: 12px;
+  width: 5px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--bone);
+  transition: all 0.16s var(--ease-out);
+}
+
+.buddy-eye--l {
+  left: 10px;
+}
+
+.buddy-eye--r {
+  right: 10px;
+}
+
+.buddy-zzz {
+  position: absolute;
+  left: 28px;
+  top: -8px;
+  font: 10px var(--font-mono);
+  color: var(--bone-40);
+  opacity: 0;
+}
+
+.buddy-ripple {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  border-radius: 50%;
+  border: 1px solid var(--flame);
+  pointer-events: none;
+  animation: buddy-ripple 0.6s var(--ease-out) forwards;
+}
+
+@keyframes buddy-ripple {
+  from {
+    transform: var(--at) scale(1);
+    opacity: 0.9;
+  }
+  to {
+    transform: var(--at) scale(2.4);
+    opacity: 0;
+  }
+}
+
+/* ^ ^ eyes, shared by several moods */
+.buddy[data-mood="happy"] .buddy-eye,
+.buddy[data-mood="eager"] .buddy-eye,
+.buddy[data-mood="friendly"] .buddy-eye,
+.buddy[data-mood="wink"] .buddy-eye--l {
+  top: 13px;
+  width: 7px;
+  height: 4px;
+  background: transparent;
+  border: 1.6px solid var(--flame);
+  border-bottom: 0;
+  border-radius: 6px 6px 0 0;
+}
+
+.buddy[data-mood="happy"] .buddy-eye--l,
+.buddy[data-mood="eager"] .buddy-eye--l,
+.buddy[data-mood="friendly"] .buddy-eye--l,
+.buddy[data-mood="wink"] .buddy-eye--l {
+  left: 8px;
+}
+
+.buddy[data-mood="happy"] .buddy-eye--r,
+.buddy[data-mood="eager"] .buddy-eye--r,
+.buddy[data-mood="friendly"] .buddy-eye--r {
+  right: 8px;
+}
+
+/* happy: plain links */
+.buddy[data-mood="happy"] .buddy-shape {
+  border-color: var(--flame);
+  transform: scale(1.15);
+}
+
+/* eager: secondary buttons, fills bone */
+.buddy[data-mood="eager"] .buddy-shape {
+  background: var(--bone);
+  border-color: var(--bone);
+  transform: scale(1.22);
+}
+
+.buddy[data-mood="eager"] .buddy-eye {
+  border-color: var(--ink-900);
+}
+
+/* excited: the main CTA. Flame body, plain dark eyes, a little bounce. */
+.buddy[data-mood="excited"] .buddy-shape {
+  background: var(--flame);
+  border-color: var(--flame);
+  transform: scale(1.3);
+}
+
+.buddy[data-mood="excited"] .buddy-eye {
+  top: 11px;
+  width: 6px;
+  height: 8px;
+  background: var(--ink-900);
+}
+
+.buddy[data-mood="excited"] .buddy-body {
+  animation: buddy-bounce 0.9s ease-in-out infinite;
+}
+
+@keyframes buddy-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+/* friendly: Contact / email. Warm tint and a little wave hello. */
+.buddy[data-mood="friendly"] .buddy-shape {
+  /* Solid, so the eyes stay readable over the big flame email link. */
+  background: color-mix(in srgb, var(--flame) 22%, var(--ink-800));
+  border-color: var(--flame);
+  transform: scale(1.2);
+}
+
+.buddy[data-mood="friendly"] .buddy-body {
+  animation: buddy-wave 0.9s ease-in-out;
+}
+
+@keyframes buddy-wave {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  20% {
+    transform: rotate(-14deg);
+  }
+  45% {
+    transform: rotate(12deg);
+  }
+  70% {
+    transform: rotate(-8deg);
+  }
+}
+
+/* grab: Resume download. Looks down at it. */
+.buddy[data-mood="grab"] .buddy-shape {
+  border-color: var(--flame);
+  transform: scale(1.15) translateY(2px);
+}
+
+.buddy[data-mood="grab"] .buddy-eyes {
+  transform: translateY(3px);
+}
+
+.buddy[data-mood="grab"] .buddy-eye {
+  height: 5px;
+}
+
+/* peek: links that open elsewhere. Looks up and right, one brow raised. */
+.buddy[data-mood="peek"] .buddy-shape {
+  border-color: var(--bone);
+  transform: scale(1.12) rotate(-8deg);
+}
+
+.buddy[data-mood="peek"] .buddy-eyes {
+  transform: translate(2px, -2px);
+}
+
+.buddy[data-mood="peek"] .buddy-eye--l {
+  top: 14px;
+  height: 4px;
+}
+
+.buddy[data-mood="peek"] .buddy-eye--r {
+  height: 7px;
+}
+
+/* wink: skill chips */
+.buddy[data-mood="wink"] .buddy-shape {
+  border-color: var(--flame);
+  transform: scale(1.1) rotate(6deg);
+}
+
+/* curious: work rows. Grows, wide eyes, one bigger. */
+.buddy[data-mood="curious"] .buddy-shape {
+  background: var(--ink-800);
+  border-color: var(--flame);
+  transform: scale(1.45);
+}
+
+.buddy[data-mood="curious"] .buddy-eye {
+  width: 6px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.buddy[data-mood="curious"] .buddy-eye--r {
+  top: 9px;
+  width: 7px;
+  height: 8px;
+}
+
+/* reading: body text. Narrow eyes that scan. */
+.buddy[data-mood="reading"] .buddy-shape {
+  transform: scale(0.9);
+}
+
+.buddy[data-mood="reading"] .buddy-eye {
+  top: 14px;
+  height: 3px;
+}
+
+.buddy[data-mood="reading"] .buddy-eyes {
+  animation: buddy-scan 1.8s ease-in-out infinite;
+}
+
+@keyframes buddy-scan {
+  0%,
+  100% {
+    transform: translateX(-2px);
+  }
+  50% {
+    transform: translateX(2px);
+  }
+}
+
+/* surprised: while the mouse button is down */
+.buddy[data-mood="surprised"] .buddy-shape {
+  transform: scale(0.9);
+}
+
+.buddy[data-mood="surprised"] .buddy-eye {
+  top: 11px;
+  width: 7px;
+  height: 7px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--bone);
+}
+
+/* sleep: idle */
+.buddy[data-mood="sleep"] .buddy-eye {
+  top: 15px;
+  height: 1.5px;
+}
+
+.buddy[data-mood="sleep"] .buddy-shape {
+  animation: buddy-breathe 3.4s ease-in-out infinite;
+}
+
+.buddy[data-mood="sleep"] .buddy-zzz {
+  animation: buddy-zzz 2.4s ease-in-out infinite;
+}
+
+@keyframes buddy-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.6;
+  }
+}
+
+@keyframes buddy-zzz {
+  0% {
+    opacity: 0;
+    transform: translate(0, 4px);
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(8px, -10px);
+  }
+}
+
+.buddy.blink .buddy-eye {
+  top: 14px !important;
+  height: 1.5px !important;
+}
+
+/* Reduced motion: expressions stay, movement goes. */
+@media (prefers-reduced-motion: reduce) {
+  .buddy-ring,
+  .buddy-ring * {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .buddy-zzz,
+  .buddy-ripple {
+    display: none;
+  }
+}
