@@ -6,6 +6,8 @@ export interface Project {
   screenshot: string;
   /** Optional sharper sizes for the full-width case-study image. */
   screenshotSrcSet?: string;
+  /** Optional dedicated banner for the case-study page; falls back to screenshot. */
+  hero?: { src: string; srcSet: string; width: number; height: number; alt: string };
   techStack: string[];
   featured: boolean;
   outcome?: string;
@@ -35,8 +37,14 @@ export const projects: Project[] = [
       "In closed testing on Google Play, with releases to Play and GitHub shipped from a single workflow run and every push built in CI.",
     liveUrl: "https://athulsn10.github.io/glance-kit/",
     screenshot: "/projectImage/glance-kit.webp",
-    screenshotSrcSet:
-      "/projectImage/glance-kit-800.webp 800w, /projectImage/glance-kit.webp 1200w, /projectImage/glance-kit-1920.webp 1920w",
+    hero: {
+      src: "/projectImage/glance-kit/banner-1200.webp",
+      srcSet:
+        "/projectImage/glance-kit/banner-800.webp 800w, /projectImage/glance-kit/banner-1200.webp 1200w, /projectImage/glance-kit/banner-2000.webp 2000w",
+      width: 2000,
+      height: 977,
+      alt: "Glance Kit widgets for today's progress, steps and battery, above a People widget with two avatars miles apart",
+    },
     techStack: ["Kotlin", "Android", "Firebase", "GitHub Actions", "Google Play"],
     featured: true,
     closedTesting: true,

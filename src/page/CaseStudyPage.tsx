@@ -39,12 +39,12 @@ export default function CaseStudyPage({ project }: { project: Project }) {
 
           <img
             className="case-shot"
-            src={project.screenshot}
-            srcSet={project.screenshotSrcSet}
-            sizes={FULL_WIDTH}
-            alt={`Screenshot of ${project.name}`}
-            width={1200}
-            height={675}
+            src={project.hero?.src ?? project.screenshot}
+            srcSet={project.hero?.srcSet ?? project.screenshotSrcSet}
+            sizes={project.hero || project.screenshotSrcSet ? FULL_WIDTH : undefined}
+            alt={project.hero?.alt ?? `Screenshot of ${project.name}`}
+            width={project.hero?.width ?? 1200}
+            height={project.hero?.height ?? 675}
           />
 
           <div className="about-grid">
