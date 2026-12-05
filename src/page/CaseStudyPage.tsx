@@ -1,0 +1,61 @@
+import { site } from "../data";
+import type { Project } from "../data";
+import Footer from "../components/sections/Footer";
+import ButtonLink from "../components/ui/ButtonLink";
+import TagList from "../components/ui/TagList";
+
+export default function CaseStudyPage({ project }: { project: Project }) {
+  return (
+    <div className="portfolio-root">
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
+      <header className="header">
+        <div className="shell header-inner">
+          <a className="wordmark" href="/">
+            <i aria-hidden="true" /> {site.name}
+          </a>
+          <nav className="nav" aria-label="Site">
+            <a href="/#work">All work</a>
+            <a href="/#contact">Contact</a>
+          </nav>
+        </div>
+      </header>
+      <main id="main">
+        <section className="shell case">
+          <p className="label">
+            <a href="/#work">Selected work</a> / Case study
+          </p>
+          <h1 className="case-title">{project.name}</h1>
+          <p className="case-lead">{project.description}</p>
+          <TagList tags={project.techStack} />
+
+          <img
+            className="case-shot"
+            src={project.screenshot}
+            alt={`Screenshot of ${project.name}`}
+            width={1200}
+            height={675}
+          />
+
+          <div className="about-grid">
+            <p className="label">About the project</p>
+            <div className="about-body">
+              {(project.details ?? []).map((paragraph) => (
+                <p key={paragraph.slice(0, 24)}>{paragraph}</p>
+              ))}
+              {project.outcome ? <p>{project.outcome}</p> : null}
+              <div className="hero-cta">
+                <ButtonLink href={project.liveUrl} variant="flame" external>
+                  View live project
+                </ButtonLink>
+                <ButtonLink href="/#contact">Work with me</ButtonLink>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+      <Footer />
+    </div>
+  );
+}

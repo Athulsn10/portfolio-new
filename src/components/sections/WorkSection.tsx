@@ -21,9 +21,7 @@ export default function WorkSection() {
             className="work-row"
             data-row
             data-img={project.screenshot}
-            href={project.liveUrl}
-            target="_blank"
-            rel="noopener noreferrer"
+            href={`/work/${project.id}`}
           >
             <span className="work-idx">
               {String(index + 1).padStart(2, "0")}
@@ -37,9 +35,8 @@ export default function WorkSection() {
             </div>
             <TagList tags={project.techStack} />
             <span className="work-arrow" aria-hidden="true">
-              ↗
+              →
             </span>
-            <span className="sr-only"> (opens in new tab)</span>
           </a>
         ))}
       </div>

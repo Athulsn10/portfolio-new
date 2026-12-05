@@ -1,6 +1,6 @@
 # Athul S Nair
 
-> Software engineer in Kochi, India, building production web platforms with Next.js, React and TypeScript, and integrating AI into real development workflows. Currently a Software Engineer at White Rabbit Group, delivering CMS and commerce solutions for international clients. Open to opportunities.
+> Software engineer in Kochi, Kerala, India, building production web platforms with Next.js, React, Vue and TypeScript, and integrating AI into real development workflows. Currently a Software Engineer at White Rabbit Group, delivering CMS and commerce solutions for international clients. Open to opportunities.
 
 Nearly three years of experience shipping production web applications, from MERN-stack products to multi-platform CMS and commerce builds. Computer Science graduate, University of Calicut.
 
@@ -18,9 +18,9 @@ Nearly three years of experience shipping production web applications, from MERN
 
 ## Selected work
 
-- [Glance Kit](https://athulsn10.github.io/glance-kit/): Minimal on-device Android home screen widgets (Kotlin, WorkManager)
-- [Teachify](https://teachify-swart.vercel.app/): Notes platform for Calicut University BSc CS students (Angular, Node.js, Express, MongoDB)
-- [Chatify](https://chatify-brown.vercel.app/): Real-time chat over WebSockets (React, Socket.IO, Express, MongoDB)
+- [Glance Kit case study](https://www.athulnair.dev/work/glance-kit): Minimal on-device Android home screen widgets (Kotlin, WorkManager). Live: https://athulsn10.github.io/glance-kit/
+- [Teachify case study](https://www.athulnair.dev/work/teachify): Notes platform for Calicut University BSc CS students (Angular, Node.js, Express, MongoDB). Live: https://teachify-swart.vercel.app/
+- [Chatify case study](https://www.athulnair.dev/work/chatify): Real-time chat over WebSockets (React, Socket.IO, Express, MongoDB). Live: https://chatify-brown.vercel.app/
 
 ## Skills
 

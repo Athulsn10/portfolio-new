@@ -6,7 +6,7 @@ export default function Hero() {
     <section className="hero shell" id="top">
       <div className="hero-top">
         <p className="label" data-fade>
-          {site.role} · {site.location}
+          {site.role} in {site.location}
         </p>
         <span className="chip" data-fade>
           <i className="pulse" aria-hidden="true" /> {site.availability}

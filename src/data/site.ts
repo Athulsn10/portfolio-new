@@ -67,7 +67,7 @@ export const site: SiteContent = {
   name: "Athul S Nair",
   shortName: "Athul",
   role: "Software Engineer",
-  location: "Kochi, India",
+  location: "Kochi, Kerala",
   availability: "Open to opportunities",
   portrait: {
     src: "/images/athul.webp?v=2",
@@ -80,10 +80,10 @@ export const site: SiteContent = {
     label: "Resume",
   },
   hero: {
-    leadBefore: "Software engineer building ",
+    leadBefore: "Software engineer in Kochi, Kerala, building ",
     leadEmphasis: "production web platforms",
     leadAfter:
-      " with Next.js, React and TypeScript, and integrating AI into real development workflows. Currently at White Rabbit Group, delivering CMS and commerce solutions for international clients.",
+      " with Next.js, React, Vue and TypeScript, and integrating AI into real development workflows. Currently at White Rabbit Group, delivering Drupal, WordPress, Craft CMS and Shopify builds for international clients.",
     primaryCta: { label: "View selected work", href: "#work" },
     secondaryCta: { label: "Get in touch", href: "#contact" },
     scrollCue: "Scroll to explore",
@@ -142,9 +142,9 @@ export const site: SiteContent = {
   ],
   githubProfile: "https://github.com/Athulsn10",
   seo: {
-    title: "Athul S Nair, Software Engineer in Kochi | Next.js, React & AI",
+    title: "Athul S Nair, Software Engineer in Kochi, Kerala | React, Vue & Next.js",
     description:
-      "Kochi-based software engineer building production web platforms with Next.js, React and TypeScript, and integrating AI into real development workflows.",
+      "Software engineer in Kochi, Kerala, building production web platforms with React, Vue, Next.js and TypeScript, plus Drupal, WordPress and Craft CMS sites for international clients.",
     url: "https://www.athulnair.dev/",
   },
   footer: {

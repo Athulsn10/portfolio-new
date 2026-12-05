@@ -585,3 +585,37 @@
     align-items: flex-start;
   }
 }
+
+/* Case study pages (/work/:id) */
+.case {
+  padding-top: calc(var(--header-h) + var(--s-5));
+}
+
+.case a {
+  color: inherit;
+}
+
+.case-title {
+  margin: var(--s-3) 0 var(--s-2);
+  font-family: var(--font-display);
+  font-size: var(--t-h1);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.case-lead {
+  max-width: 60ch;
+  margin: 0 0 var(--s-3);
+  font-size: var(--t-lead);
+  color: var(--bone-60);
+}
+
+.case-shot {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: var(--s-5) 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
