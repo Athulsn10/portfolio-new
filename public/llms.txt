@@ -1,0 +1,37 @@
+# Athul S Nair
+
+> Software engineer in Kochi, India, building production web platforms with Next.js, React and TypeScript, and integrating AI into real development workflows. Currently a Software Engineer at White Rabbit Group, delivering CMS and commerce solutions for international clients. Open to opportunities.
+
+Nearly three years of experience shipping production web applications, from MERN-stack products to multi-platform CMS and commerce builds. Computer Science graduate, University of Calicut.
+
+## Portfolio
+
+- [Portfolio](https://www.athulnair.dev/): About, selected work, experience, skills and contact
+- [Resume (PDF)](https://www.athulnair.dev/resume/athul-s-nair-resume.pdf): Full work history and skills
+
+## Experience
+
+- Software Engineer, White Rabbit Group (Oct 2025 to present, Kochi): Production websites and commerce platforms on WordPress, Drupal, Craft CMS, Shopify and HubSpot; front ends in Next.js, React and Vue; internal automation with Node.js, the Anthropic Claude API and Playwright
+- Software Engineer, Panapps International (Mar 2024 to Sep 2025, remote): Full-stack client features with Vue 2 and Vue 3, legacy refactoring, PyTorch model training
+- Software Engineer Intern, Panapps International (Jan 2024 to Mar 2024)
+- MERN Stack Intern, Luminar Technolab
+
+## Selected work
+
+- [Glance Kit](https://athulsn10.github.io/glance-kit/): Minimal on-device Android home screen widgets (Kotlin, WorkManager)
+- [Teachify](https://teachify-swart.vercel.app/): Notes platform for Calicut University BSc CS students (Angular, Node.js, Express, MongoDB)
+- [Chatify](https://chatify-brown.vercel.app/): Real-time chat over WebSockets (React, Socket.IO, Express, MongoDB)
+
+## Skills
+
+- Front-end: Next.js, React, TypeScript, Vue, Angular
+- Back-end: Node.js, Express, REST APIs
+- AI & automation: LLM integration, Anthropic Claude API, Playwright
+- Data: MongoDB, Firebase, MySQL
+- CMS & commerce: Drupal, WordPress, Craft CMS, Shopify, HubSpot
+
+## Contact
+
+- [Email](mailto:athulsn32@gmail.com)
+- [GitHub](https://github.com/Athulsn10)
+- [LinkedIn](https://www.linkedin.com/in/athul-nair123/)
