@@ -634,6 +634,10 @@
   border-radius: 12px;
 }
 
+.case-gallery.case-gallery--wide {
+  grid-template-columns: 1fr;
+}
+
 /* First image is the wide banner. */
 .case-gallery img:first-child {
   grid-column: 1 / -1;

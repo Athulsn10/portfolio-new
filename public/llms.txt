@@ -19,6 +19,7 @@ Nearly three years of experience shipping production web applications, from MERN
 ## Selected work
 
 - [Glance Kit case study](https://www.athulnair.dev/work/glance-kit): Android home screen widgets plus People, a Firebase-backed widget that sends hugs between phones; CI/CD with GitHub Actions to Google Play and GitHub Releases (Kotlin, Firebase). In Google Play closed testing; testers can request access on the case-study page. Live: https://athulsn10.github.io/glance-kit/
+- [Personal dev tools case study](https://www.athulnair.dev/work/dev-tools): athul-cli, a TypeScript CLI that sets up WordPress sites locally with DDEV in one command and explains setup errors with Gemini; a1hul-mcp, an MCP server that lets AI agents read web pages as clean text. Both on npm: https://www.npmjs.com/package/athul-cli and https://www.npmjs.com/package/a1hul-mcp
 - [Teachify case study](https://www.athulnair.dev/work/teachify): Notes platform for Calicut University BSc CS students (Angular, Node.js, Express, MongoDB). Live: https://teachify-swart.vercel.app/
 - [Chatify case study](https://www.athulnair.dev/work/chatify): Real-time chat over WebSockets (React, Socket.IO, Express, MongoDB). Live: https://chatify-brown.vercel.app/
 

@@ -60,13 +60,26 @@ export default function CaseStudyPage({ project }: { project: Project }) {
                     Join the closed test
                   </ButtonLink>
                 ) : null}
-                <ButtonLink
-                  href={project.liveUrl}
-                  variant={project.closedTesting ? "default" : "flame"}
-                  external
-                >
-                  View live project
-                </ButtonLink>
+                {project.links ? (
+                  project.links.map((link, i) => (
+                    <ButtonLink
+                      key={link.href}
+                      href={link.href}
+                      variant={i === 0 ? "flame" : "default"}
+                      external
+                    >
+                      {link.label}
+                    </ButtonLink>
+                  ))
+                ) : (
+                  <ButtonLink
+                    href={project.liveUrl}
+                    variant={project.closedTesting ? "default" : "flame"}
+                    external
+                  >
+                    View live project
+                  </ButtonLink>
+                )}
                 <ButtonLink href="/#contact">Work with me</ButtonLink>
               </div>
             </div>
@@ -75,13 +88,18 @@ export default function CaseStudyPage({ project }: { project: Project }) {
         </section>
 
         {project.gallery ? (
-          <section className="shell case-gallery" aria-label={`${project.name} screenshots`}>
+          <section
+            className={`shell case-gallery${project.galleryWide ? " case-gallery--wide" : ""}`}
+            aria-label={`${project.name} screenshots`}
+          >
             {project.gallery.map((img, i) => (
               <img
                 key={img.src}
                 src={img.src}
                 srcSet={img.srcSet}
-                sizes={img.srcSet ? (i === 0 ? FULL_WIDTH : GRID_THIRD) : undefined}
+                sizes={
+                  img.srcSet ? (i === 0 || project.galleryWide ? FULL_WIDTH : GRID_THIRD) : undefined
+                }
                 alt={img.alt}
                 width={img.width}
                 height={img.height}
@@ -94,7 +112,7 @@ export default function CaseStudyPage({ project }: { project: Project }) {
 
         {project.story ? (
           <section className="shell">
-            <SectionHeader title="How it ships" index="Problems and fixes" />
+            <SectionHeader title={project.storyTitle ?? "How it ships"} index="Problems and fixes" />
             <ol className="case-story">
               {project.story.map((step) => (
                 <li key={step.title}>

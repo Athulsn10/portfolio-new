@@ -13,8 +13,14 @@ export interface Project {
   details?: string[];
   /** Images shown on the case-study page, sized for layout stability. */
   gallery?: { src: string; srcSet?: string; alt: string; width: number; height: number }[];
+  /** Stack the gallery as full-width images instead of the banner + grid layout. */
+  galleryWide?: boolean;
   /** "Problem I hit, what I built" steps for the case-study page. */
   story?: { title: string; problem: string; solution: string }[];
+  /** Heading for the story section; defaults to "How it ships". */
+  storyTitle?: string;
+  /** Replaces the single "View live project" button, e.g. one link per package. */
+  links?: { label: string; href: string }[];
   /** In Google Play closed testing: show the tester sign-up on the case-study page. */
   closedTesting?: boolean;
 }
@@ -108,6 +114,86 @@ export const projects: Project[] = [
           "Hugs stopped arriving after a backend change: Firebase rejected the push message because of a field it did not accept, and I only found out from silence.",
         solution:
           "The People backend now deploys from a workflow that first asks Firebase to validate the push message in a dry run, so a bad message never ships. A separate Backend logs workflow collects error reports from phones and Cloud Functions onto one run summary.",
+      },
+    ],
+  },
+  {
+    id: "dev-tools",
+    name: "Personal dev tools",
+    description:
+      "Two tools I built to speed up my own work: athul-cli sets up WordPress sites locally in one command, and a1hul-mcp lets AI agents read web pages.",
+    outcome:
+      "Both are published on npm and run with a single npx command.",
+    liveUrl: "https://www.npmjs.com/package/athul-cli",
+    links: [
+      { label: "athul-cli on npm", href: "https://www.npmjs.com/package/athul-cli" },
+      { label: "a1hul-mcp on npm", href: "https://www.npmjs.com/package/a1hul-mcp" },
+    ],
+    screenshot: "/projectImage/dev-tools.webp",
+    screenshotSrcSet:
+      "/projectImage/dev-tools-800.webp 800w, /projectImage/dev-tools.webp 1200w, /projectImage/dev-tools-2400.webp 2400w",
+    techStack: ["TypeScript", "Node.js", "MCP", "Gemini API", "DDEV", "GitHub Actions"],
+    featured: true,
+    details: [
+      "Most of my client work is on CMS platforms, and a lot of the day used to go on the same chores: getting a project running locally, decoding setup errors, and looking things up for AI assistants that could not look them up themselves. I built these two tools to take those chores off my plate, and I still use them in my day-to-day work.",
+      "athul-cli is a command-line tool for WordPress projects. Run athul init inside a project folder and it checks your machine, starts Docker if it is not running, configures and starts DDEV, downloads WordPress core if needed, imports the database and opens the site. When a step fails, it asks Gemini to explain the error in plain English and suggest a fix, right in the terminal.",
+      "a1hul-mcp is a Model Context Protocol server. I built it in mid-2025, when the AI coding agents I worked with could not search or read the web reliably. It gives any MCP-compatible agent an extract_content tool: pass a URL and get back the page title and its main text, with scripts, styles, navigation and footers stripped out.",
+    ],
+    galleryWide: true,
+    gallery: [
+      {
+        src: "/projectImage/dev-tools/cli.webp",
+        srcSet:
+          "/projectImage/dev-tools/cli.webp 1200w, /projectImage/dev-tools/cli-2400.webp 2400w",
+        alt: "athul init run in a terminal: system checks pass, starting DDEV fails because port 443 is in use, and an AI error analysis explains the cause and the fix",
+        width: 1200,
+        height: 620,
+      },
+      {
+        src: "/projectImage/dev-tools/mcp.webp",
+        srcSet:
+          "/projectImage/dev-tools/mcp.webp 1200w, /projectImage/dev-tools/mcp-2400.webp 2400w",
+        alt: "a1hul-mcp flow: an AI assistant calls extract_content with a URL, the MCP server fetches the page and strips scripts, styles, nav and footers, and clean text comes back",
+        width: 1200,
+        height: 560,
+      },
+    ],
+    storyTitle: "Problems they solve",
+    story: [
+      {
+        title: "Local setup ate the morning",
+        problem:
+          "Every new WordPress client project meant the same manual routine: start Docker, configure DDEV, download WordPress core, find the database dump and import it. The steps differed between macOS and Windows, and one missed step meant starting over.",
+        solution:
+          "athul init runs the whole routine in order. It detects the OS, offers to start Docker Desktop and waits until it is ready, checks DDEV is installed, confirms the folder has a wp-content/themes theme, skips the core download when WordPress is already there, imports a .sql, .sql.gz or .zip dump, and launches the site.",
+      },
+      {
+        title: "Setup errors nobody could read",
+        problem:
+          "When Docker or DDEV failed, the output was a wall of container logs. Working out that it was a busy port or a stale container took longer than the fix itself, especially for teammates new to DDEV.",
+        solution:
+          "When a step fails, athul-cli sends the command, the end of its error output and the OS to Gemini, and prints a short explanation, step-by-step fix and how to avoid it next time. The API key lives in a local .athul-env file or an environment variable, and the CLI walks you through creating one.",
+      },
+      {
+        title: "Keeping the team on the latest version",
+        problem:
+          "Sharing fixes by sending scripts around meant people ran different versions with different bugs.",
+        solution:
+          "A GitHub Actions workflow builds and publishes athul-cli to npm on every push to main, so anyone runs the current version with npx athul-cli init and nothing to install.",
+      },
+      {
+        title: "AI agents could not read the web",
+        problem:
+          "In mid-2025 the AI coding agents I used had no reliable way to search or open web pages. Questions about a library's latest API, a changelog or a client's live page got answers from old training data, and I spent time pasting pages in by hand.",
+        solution:
+          "a1hul-mcp is an MCP server that gives the agent an extract_content tool. The agent passes a URL, the server fetches the page and returns its text, so the agent can read current docs and live pages itself. It runs over stdio with npx a1hul-mcp, so any MCP client can use it.",
+      },
+      {
+        title: "Raw HTML flooded the context",
+        problem:
+          "Handing a model a page's raw HTML wastes most of its context on scripts, styles and menus, and the useful text gets lost.",
+        solution:
+          "The server uses cheerio to remove scripts, styles, nav, header, footer, iframes and noscript blocks, prefers main, article or role=main content, and returns just the title and body text. Zod validates the URL first, and failures come back as tool errors instead of crashing the agent's session.",
       },
     ],
   },
