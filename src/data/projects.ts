@@ -71,9 +71,9 @@ export const projects: Project[] = [
         height: 1280,
       },
       {
-        src: "/projectImage/glance-kit/people-hug.webp",
+        src: "/projectImage/glance-kit/people-hug-v2.webp",
         srcSet:
-          "/projectImage/glance-kit/people-hug.webp 720w, /projectImage/glance-kit/people-hug-1125.webp 1125w",
+          "/projectImage/glance-kit/people-hug-v2.webp 720w, /projectImage/glance-kit/people-hug-v2-1125.webp 1125w",
         alt: "Hug, Kiss, Miss you, High five, Poke and Hang out actions, with a phone showing You sent a hug",
         width: 720,
         height: 1280,
