@@ -10,6 +10,14 @@
     cursor: none !important;
   }
 
+  /* A trackpad flick past either end makes macOS rubber-band the page, revealing a strip that
+     isn't part of the document, so cursor: none can't reach it and the system arrow shows next
+     to Buddy. No bounce while Buddy is on, no strip. */
+  html.has-buddy,
+  html.has-buddy body {
+    overscroll-behavior-y: none;
+  }
+
   /* Text fields keep the native caret: precise placement beats style. */
   html.has-buddy input,
   html.has-buddy textarea,
@@ -61,7 +69,9 @@
 }
 
 .buddy-eyes {
-  transition: transform 0.18s var(--ease-out);
+  transition:
+    transform 0.18s var(--ease-out),
+    opacity 0.3s var(--ease-out);
 }
 
 .buddy-eye {
@@ -356,6 +366,163 @@
   height: 1.5px !important;
 }
 
+/* DevTools open: the face turns into a terminal prompt, "> _" with a blinking caret. */
+.buddy-prompt,
+.buddy-caret {
+  position: absolute;
+  opacity: 0;
+  transition:
+    opacity 0.3s var(--ease-out),
+    transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transform: scale(0.4);
+}
+
+.buddy-prompt {
+  left: 8px;
+  top: 9px;
+  font: 600 11px/1 var(--font-mono);
+  color: var(--bone);
+}
+
+.buddy-caret {
+  left: 18px;
+  top: 19px;
+  width: 7px;
+  height: 2px;
+  background: var(--bone);
+}
+
+.buddy[data-devtools] .buddy-eyes {
+  opacity: 0;
+}
+
+.buddy[data-devtools] .buddy-prompt,
+.buddy[data-devtools] .buddy-caret {
+  opacity: 1;
+  transform: none;
+}
+
+.buddy[data-devtools] .buddy-caret {
+  animation: buddy-caret 1s steps(1) 0.45s infinite;
+}
+
+@keyframes buddy-caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Costumes (easter egg: 10 quick clicks on empty space). */
+.buddy-costume {
+  position: absolute;
+  display: none;
+  overflow: visible;
+}
+
+.buddy[data-costume="ghost"] .buddy-costume--ghost,
+.buddy[data-costume="rocket"] .buddy-costume--rocket,
+.buddy[data-costume="pixel"] .buddy-costume--pixel {
+  display: block;
+}
+
+/* Every costume replaces the round body; only the ghost keeps Buddy's eyes. */
+.buddy[data-costume] .buddy-shape,
+.buddy[data-costume]:not([data-costume="ghost"]) .buddy-eyes,
+.buddy[data-costume]:not([data-costume="ghost"]) .buddy-prompt,
+.buddy[data-costume]:not([data-costume="ghost"]) .buddy-caret {
+  visibility: hidden;
+}
+
+.buddy-costume--ghost {
+  left: -2px;
+  top: -4px;
+  width: 38px;
+  height: 40px;
+  fill: var(--ink-700);
+  stroke: var(--bone-60);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  animation: buddy-ghost-float 2.6s ease-in-out infinite;
+}
+
+@keyframes buddy-ghost-float {
+  50% {
+    translate: 0 -2px;
+  }
+}
+
+.buddy-costume--rocket {
+  left: -3px;
+  top: -7px;
+  width: 40px;
+  height: 48px;
+}
+
+.buddy-hull {
+  fill: var(--ink-700);
+  stroke: var(--bone-60);
+  stroke-width: 1.5;
+}
+
+.buddy-fins {
+  fill: var(--flame);
+}
+
+.buddy-porthole {
+  fill: none;
+  stroke: var(--bone);
+  stroke-width: 1.5;
+}
+
+.buddy-flame {
+  fill: var(--flame);
+  transform-origin: 20px 36px;
+  animation: buddy-flame 0.18s ease-in-out infinite alternate;
+}
+
+@keyframes buddy-flame {
+  from {
+    transform: scaleY(0.7);
+    opacity: 0.8;
+  }
+  to {
+    transform: scaleY(1.25);
+    opacity: 1;
+  }
+}
+
+/* The arrow's tip sits on the pointer, like a real cursor. */
+.buddy-costume--pixel {
+  left: 17px;
+  top: 17px;
+  width: 15px;
+  height: 20px;
+}
+
+.buddy-pixel-edge {
+  fill: var(--bone);
+}
+
+.buddy-pixel-fill {
+  fill: var(--ink-900);
+}
+
+.buddy.buddy-pop .buddy-body {
+  animation: buddy-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes buddy-pop {
+  from {
+    transform: scale(0.2);
+  }
+}
+
+/* Hold-to-shatter: Buddy vanishes while its pixels fly (drawn on .buddy-fx). */
+.buddy.is-shattered .buddy-ring {
+  opacity: 0;
+  transition: none;
+}
+
 /* Reduced motion: expressions stay, movement goes. */
 @media (prefers-reduced-motion: reduce) {
   .buddy-ring,
@@ -368,4 +535,12 @@
   .buddy-ripple {
     display: none;
   }
+}
+
+/* Wind, embers and smoke while scrolling (components/ui/buddyScrollFx.ts). */
+.buddy-fx {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }

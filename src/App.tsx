@@ -1,5 +1,6 @@
 import { Analytics } from "@vercel/analytics/react";
 import BuddyCursor from "./components/ui/BuddyCursor";
+import EasterEggs from "./components/ui/EasterEggs";
 import { featuredProjects } from "./data";
 import CaseStudyPage from "./page/CaseStudyPage";
 import PortfolioPage from "./page/PortfolioPage";
@@ -13,6 +14,7 @@ function App({ path = window.location.pathname }: { path?: string }) {
     <>
       {project ? <CaseStudyPage project={project} /> : <PortfolioPage />}
       <BuddyCursor />
+      <EasterEggs />
       <Analytics />
     </>
   );

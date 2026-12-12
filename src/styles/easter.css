@@ -1,0 +1,211 @@
+/* Easter eggs (components/ui/EasterEggs.tsx, BuddyCursor costumes, Footer disco). */
+
+/* Konami code: the whole site as a green terminal. Esc leaves. */
+html.konami {
+  --ink-900: #020904;
+  --ink-800: #03100a;
+  --ink-700: #051a0e;
+  --ink-600: #082414;
+  --line: rgba(57, 255, 122, 0.14);
+  --line-strong: rgba(57, 255, 122, 0.3);
+  --bone: #39ff7a;
+  --bone-60: rgba(57, 255, 122, 0.75);
+  --bone-40: rgba(57, 255, 122, 0.52);
+  --flame: #39ff7a;
+  --flame-tint: rgba(57, 255, 122, 0.14);
+  --pulse: #39ff7a;
+  --font-display: var(--font-mono);
+  --font-body: var(--font-mono);
+}
+
+/* A monospace space is a full letter wide; at hero size that splits "S Nair" apart. */
+html.konami .hero-name {
+  word-spacing: -0.4em;
+}
+
+html.konami img {
+  filter: grayscale(1) sepia(1) hue-rotate(65deg) saturate(2.5) brightness(0.85);
+}
+
+/* Scanlines over everything except Buddy. */
+html.konami body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  pointer-events: none;
+  background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.22) 0 1px, transparent 1px 3px);
+}
+
+html.konami body::before {
+  content: "-- TERMINAL MODE · ESC TO EXIT --";
+  position: fixed;
+  left: 16px;
+  bottom: 12px;
+  z-index: 9999;
+  pointer-events: none;
+  font: 12px/1 var(--font-mono);
+  color: var(--bone-60);
+}
+
+/* Buddy becomes a blinking block cursor. */
+html.konami .buddy .buddy-shape {
+  inset: 7px 11px;
+  border-radius: 1px;
+  border-color: var(--bone);
+  background: var(--bone);
+  visibility: visible;
+  animation: buddy-block 1s steps(1) infinite;
+}
+
+html.konami .buddy :is(.buddy-eyes, .buddy-costume, .buddy-prompt, .buddy-caret, .buddy-zzz) {
+  visibility: hidden;
+}
+
+@keyframes buddy-block {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Disco: triple-click "© 2026" in the footer. The accent cycles, Buddy bobs, the footer pulses. */
+@property --flame {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ff3b04;
+}
+
+html.disco {
+  animation: disco-flame 2.4s linear infinite;
+}
+
+@keyframes disco-flame {
+  0%,
+  100% {
+    --flame: #ff3b04;
+  }
+  20% {
+    --flame: #ffd000;
+  }
+  40% {
+    --flame: #39ff7a;
+  }
+  60% {
+    --flame: #00c8ff;
+  }
+  80% {
+    --flame: #c45cff;
+  }
+}
+
+/* Buddy in disco: nods on every kick (V1) and pumps like a speaker cone (V5), eyes closed and happy.
+   The 0.05s delay matches the beat's first kick (BEAT_DELAY in discoBeat.ts). */
+html.disco .buddy .buddy-shape {
+  border-color: var(--flame);
+  animation: disco-outline 0.5s ease-out 0.05s infinite;
+}
+
+html.disco .buddy-body {
+  animation: disco-nod 0.5s linear 0.05s infinite;
+}
+
+html.disco .buddy .buddy-eye {
+  width: 6px;
+  height: 4px;
+  border-top: 2px solid var(--bone);
+  border-radius: 6px 6px 0 0;
+  background: transparent;
+}
+
+@keyframes disco-nod {
+  0% {
+    transform: translateY(0) rotate(0deg) scale(1.16);
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+  18% {
+    transform: translateY(5px) rotate(-6deg) scale(1.06);
+    animation-timing-function: ease-in-out;
+  }
+  70%,
+  100% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes disco-outline {
+  0% {
+    border-width: 3px;
+  }
+  50%,
+  100% {
+    border-width: 1.5px;
+  }
+}
+
+.disco-ball {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+.footer-copy {
+  user-select: none;
+}
+
+.disco-viz {
+  display: none;
+  align-items: flex-end;
+  gap: 2px;
+  height: 14px;
+  margin-left: 10px;
+  vertical-align: middle;
+}
+
+html.disco .disco-viz {
+  display: inline-flex;
+}
+
+.disco-viz i {
+  width: 3px;
+  height: 100%;
+  border-radius: 1px;
+  background: var(--flame);
+  transform-origin: bottom;
+  animation: disco-bar 0.42s ease-in-out infinite alternate;
+}
+
+.disco-viz i:nth-child(3n + 1) {
+  animation-duration: 0.31s;
+}
+
+.disco-viz i:nth-child(3n + 2) {
+  animation-duration: 0.53s;
+  animation-delay: -0.2s;
+}
+
+.disco-viz i:nth-child(4n) {
+  animation-delay: -0.35s;
+}
+
+@keyframes disco-bar {
+  from {
+    transform: scaleY(0.15);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.disco {
+    animation: none;
+  }
+
+  .disco-viz i,
+  html.konami .buddy .buddy-shape {
+    animation: none;
+  }
+}
