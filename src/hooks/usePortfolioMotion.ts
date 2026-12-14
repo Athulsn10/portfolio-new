@@ -185,9 +185,11 @@ function initScrollAnimations(root: HTMLElement) {
     if (!target) return;
     event.preventDefault();
     gsap.to(window, {
-      duration: reduceGlobal ? 0 : 1.1,
+      // Ease-out, not in-out: the page starts moving on the click instead of creeping for the
+      // first ~150ms (which read as a delay), then settles into place.
+      duration: reduceGlobal ? 0 : 0.8,
       scrollTo: { y: target, offsetY: HEADER_OFFSET },
-      ease: "power2.inOut",
+      ease: "power3.out",
     });
   };
   anchors.forEach((anchor) => anchor.addEventListener("click", onAnchorClick));

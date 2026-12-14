@@ -217,7 +217,8 @@ export function createScrollFx(canvas: HTMLCanvasElement) {
     }
 
     // Smoke: buoyant puffs from the whole body, carried by swirling air, spreading and thinning.
-    if (!on && heat > 0.03) {
+    // Keeps puffing while warm, even mid-scroll, so moving leaves a trail; embers take over when hot.
+    if (!hot && heat > 0.03) {
       const k = Math.min(1, heat * 1.6);
       smAcc += dt * (0.6 + k * 2.2) * (0.4 + SMOKE);
       while (smAcc > 1 && smoke.length < MAX_SMOKE) {
@@ -361,5 +362,14 @@ export function createScrollFx(canvas: HTMLCanvasElement) {
     return { pose, busy };
   }
 
-  return { step, resize, clear, shatter, isShattering: () => shards.length > 0 };
+  /**
+   * The page scrolled by dy px. Smoke and embers belong to the air above the page, not to the
+   * screen, so they move with it and a scroll leaves a trail, just like moving the mouse does.
+   */
+  const scrollBy = (dy: number) => {
+    for (const m of smoke) m.y -= dy;
+    for (const e of embers) e.y -= dy;
+  };
+
+  return { step, resize, clear, shatter, scrollBy, isShattering: () => shards.length > 0 };
 }

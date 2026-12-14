@@ -517,6 +517,50 @@
   }
 }
 
+/* whisper: the footer easter-egg button. Leans in, eyes dart about, "psst…" pops up. */
+.buddy-psst {
+  position: absolute;
+  left: 30px;
+  top: -24px;
+  padding: 3px 7px;
+  border-radius: 9px 9px 9px 2px;
+  background: var(--bone);
+  color: var(--ink-700);
+  font: 600 10px/1.2 var(--font-mono);
+  white-space: nowrap;
+  opacity: 0;
+  transform: scale(0.4);
+  transform-origin: bottom left;
+  transition:
+    opacity 0.2s var(--ease-out),
+    transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.buddy[data-mood="whisper"] .buddy-psst {
+  opacity: 1;
+  transform: none;
+}
+
+.buddy[data-mood="whisper"] .buddy-body {
+  transform: rotate(-8deg);
+}
+
+.buddy[data-mood="whisper"] .buddy-eye {
+  top: 14px;
+  height: 3px;
+  animation: buddy-dart 1.2s ease-in-out infinite;
+}
+
+@keyframes buddy-dart {
+  0%,
+  100% {
+    transform: translateX(-2px);
+  }
+  50% {
+    transform: translateX(2px);
+  }
+}
+
 /* Hold-to-shatter: Buddy vanishes while its pixels fly (drawn on .buddy-fx). */
 .buddy.is-shattered .buddy-ring {
   opacity: 0;

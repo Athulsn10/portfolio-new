@@ -21,7 +21,8 @@ type Mood =
   | "curious"
   | "reading"
   | "surprised"
-  | "sleep";
+  | "sleep"
+  | "whisper";
 
 const IDLE_MS = 2800;
 // Easter egg: 10 quick clicks on empty space puts Buddy in the next costume.
@@ -273,6 +274,7 @@ export default function BuddyCursor() {
         el.classList.add("is-shattered");
         fx.shatter(pos.x, pos.y, now);
       }
+      if (scrolled) fx.scrollBy(scrolled);
       if (reduce) fx.clear();
       else
         ({ pose: p, busy: fxBusy } = fx.step(
@@ -376,6 +378,7 @@ export default function BuddyCursor() {
           <span className="buddy-prompt">&gt;</span>
           <span className="buddy-caret" />
           <span className="buddy-zzz">z</span>
+          <span className="buddy-psst">psst…</span>
         </div>
       </div>
       <canvas className="buddy-fx" />
