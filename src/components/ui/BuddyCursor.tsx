@@ -175,6 +175,7 @@ export default function BuddyCursor() {
     const onDown = (e: PointerEvent) => {
       if (e.pointerType !== "mouse") return;
       down = true;
+      lastMove = performance.now(); // a click is activity: wake up and restart the idle clock
       wake();
       const target = moodFor(e.target);
       const empty = target === "rest" || target === "reading";
@@ -199,6 +200,7 @@ export default function BuddyCursor() {
     };
     const onUp = () => {
       down = false;
+      lastMove = performance.now(); // count idle time from the release, not the press
       holdStart = 0;
       wake();
     };
