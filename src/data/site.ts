@@ -75,7 +75,7 @@ export const site: SiteContent = {
     captionYear: "2026",
   },
   resume: {
-    href: "/resume/athul-s-nair-resume.pdf",
+    href: "/resume/athul-s-nair-resume.pdf?v=2", // bump ?v when the PDF changes: /resume is cached for 30 days
     downloadName: "athul-s-nair-resume.pdf",
     label: "Resume",
   },
